@@ -1,6 +1,7 @@
 # Short Responses
 
 For this short response assignment, aim to write a response with the following qualities (your instructor will give you feedback on these areas):
+
 - [] Addresses all parts of the prompt
 - [] Accurately uses relevant technical terminology
 - [] Is free of grammar and spelling mistakes (double check with grammarly!)
@@ -25,7 +26,7 @@ class Shape {
 
 class Circle extends Shape {
   constructor(radius) {
-    super('circle');
+    super("circle");
     this.radius = radius;
   }
   getArea() {
@@ -35,7 +36,7 @@ class Circle extends Shape {
 
 class Square extends Shape {
   constructor(side) {
-    super('square');
+    super("square");
     this.side = side;
   }
   getArea() {
@@ -51,7 +52,7 @@ Explain how this code demonstrates **polymorphism**. Why can we call `getArea()`
 
 ## Response 1
 
----
+This code illustrates **polymorphism** as we can consider all of the subclasses (`Circle` and `Square`) as Shape objects even if they each implement a different version of the `getArea()` function. Since there are both `Circle` and `Square` instances in the forms array, we may use `getArea()` on each one without first determining its type. Since JavaScript dynamically dispatches the appropriate function at runtime, each object is capable of executing its own `getArea()` method, because **polymorphism** enables us to create code that utilizes each subclass's unique behavior while working with a universal type (`Shape`), the reduce function is made clear and easy.
 
 ## Prompt 2
 
@@ -62,45 +63,50 @@ class Media {
   constructor(title) {
     this.title = title;
   }
-  play() { 
-    return `Playing media: ${this.title}`; 
+  play() {
+    return `Playing media: ${this.title}`;
   }
 }
 
-class Song {
+class Song extends Media {
   constructor(title, artist) {
-    this.title = title;
+    super(title);
     this.artist = artist;
   }
-  playSong() {
+  play() {
     return `♪ Playing "${this.title}" by ${this.artist}`;
   }
 }
 
-class Podcast {
+class Podcast extends Media {
   constructor(title, host) {
-    this.title = title;
+    super(title);
     this.host = host;
   }
-  playPodcast() {
+  play() {
     return `🎙️ Playing podcast "${this.title}" hosted by ${this.host}`;
+  }
+}
+
+class Video extends Media {
+  constructor(title, director) {
+    super(title);
+    this.director = director;
+  }
+  play() {
+    return `🎬 Playing video "${this.title}" directed by ${this.director}`;
   }
 }
 
 const playlist = [
   new Song("Thriller", "Michael Jackson"),
   new Podcast("CodeNewbie", "Saron Yitbarek"),
-  new Media("voice-memo.mp3")
+  new Media("voice-memo.mp3"),
+  new Video("Inception", "Christopher Nolan"),
 ];
 
-playlist.forEach(item => {
-  if (item instanceof Song) {
-    console.log(item.playSong());
-  } else if (item instanceof Podcast) {
-    console.log(item.playPodcast());
-  } else {
-    console.log(item.play());
-  }
+playlist.forEach((item) => {
+  console.log(item.play());
 });
 ```
 
@@ -111,3 +117,9 @@ This code works, but it has some problems. Answer the following:
 3. Explain what would happen if you wanted to add a new `Video` class. Compare how much work it would take with the original code versus your improved version.
 
 ## Response 2
+
+1. I made Song and Podcast extend the Media class and override the `play()` method so each subclass knows how to play itself. This removes the need for separate `playSong()` or `playPodcast()` methods.
+
+2. Now we can just call item.play() on every object in the playlist, and each object automatically behaves correctly. There’s no need for instanceof checks or conditional logic.
+
+3. With polymorphism, you just create a Video class that extends Media and overrides play(). In the original version, you would have to modify the loop with another if condition, but now no changes to the loop are needed.
